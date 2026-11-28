@@ -1,4 +1,4 @@
-import { ChevronLeft, BarChart3, Rocket, Clock, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, BarChart3, Rocket, Clock, CheckCircle2, Ban } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Footer } from '@/components/Footer';
 
@@ -15,7 +15,6 @@ const IN_PROGRESS_TASKS = [
             'お得な暮らしの補助金・助成金情報の統合',
             '警視庁アラート情報（不審者・詐欺）の市区町村別表示（メールけいしちょうDB） — 100% DONE',
             '感染症トレンド情報・グラフ表現・救急案内',
-            '地域別バス路線・時刻表・ニュース検索',
             '交通ルール変更等の行政ルール詳細案内',
             '災害時ハザードマップ・備え・緊急連絡先一覧',
             'ITトレンド・ネットリテラシー解説（世代別）',
@@ -34,6 +33,12 @@ const COMPLETED_TASKS = [
     { name: '地域の自動記憶機能（Cookie/LocalStorage）', progress: 100 },
     { name: '市区町村別 メールけいしちょうDBの実装', progress: 100 },
     { name: '最新の詐欺手口と対策情報（手口別ランキング・相談先）', progress: 100 }
+];
+
+// データ取得上の問題で開発を中止した項目（完了済みタスク欄に区別して表示する）
+const STOPPED_TASKS = [
+    { name: '電車遅延・運行情報の路線別表示（公共交通オープンデータ）' },
+    { name: '地域別バス路線・時刻表・ニュース検索' }
 ];
 
 const PENDING_TASKS = [
@@ -152,6 +157,20 @@ export default function RoadmapPage() {
                                     <h4 className="font-bold text-slate-700">{task.name}</h4>
                                 </div>
                                 <span className="text-xs font-black text-emerald-600 font-mono">100% DONE</span>
+                            </div>
+                        ))}
+                        {STOPPED_TASKS.map((task) => (
+                            <div key={task.name} className="bg-slate-100/60 rounded-xl px-6 py-4 border border-slate-300 border-dashed flex items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-1 rounded-full bg-slate-200 text-slate-500">
+                                        <Ban className="w-4 h-4" />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-slate-500">{task.name}</h4>
+                                        <p className="text-xs text-slate-500">データ取得上の問題により、開発を中止しました。</p>
+                                    </div>
+                                </div>
+                                <span className="shrink-0 text-xs font-black text-white bg-slate-500 rounded px-2 py-1">開発中止</span>
                             </div>
                         ))}
                     </div>
